@@ -1,0 +1,10 @@
+// Polyfill ResizeObserver for jsdom
+globalThis.ResizeObserver = class ResizeObserver {
+  private callback: ResizeObserverCallback
+  constructor(callback: ResizeObserverCallback) {
+    this.callback = callback
+  }
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
